@@ -76,6 +76,29 @@ header.cover > *{ position: relative; z-index: 1; }
 }
 .view{ display: none; }
 .view.active{ display: block; }
+.catalog-experience{ display: none; }
+.catalog-experience.active{ display: block; }
+.catalog-experience[hidden]{ display: none !important; }
+.search-bar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+.search-bar label{ font-weight: 600; }
+.search-bar input{
+  min-width: min(320px, 100%);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+.search-results{
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 14px;
+}
 
 /* A–Z / year index bar */
 .index{
@@ -230,11 +253,23 @@ footer.note{
   <header class="cover">
     <div class="brand"><span class="accent">Rock Band Night!</span></div>
     <div class="subtitle">Artist, Title &amp; Year Views</div>
-    <div class="meta">Total songs: 1000</div>
+    <div class="meta" id="active-catalog-total">Rock Band 4 songs: 1,000</div>
   </header>
 
+  <div class="switcher collection-switcher" role="tablist" aria-label="Song collection">
+    <button id="btn-catalog-rb4" role="tab" aria-controls="catalog-rb4" aria-selected="true" aria-pressed="true">Rock Band 4</button>
+    <button id="btn-catalog-yarg" role="tab" aria-controls="catalog-yarg" aria-selected="false" aria-pressed="false">YARG</button>
+  </div>
+
+  <section id="catalog-rb4" class="catalog-experience active" role="tabpanel" aria-labelledby="btn-catalog-rb4">
+  <div class="search-bar">
+    <label for="search-rb4">Search Rock Band 4 songs</label>
+    <input id="search-rb4" type="search" autocomplete="off" placeholder="Artist, title, album, or year">
+  </div>
+  <p id="results-rb4" class="search-results" role="status" aria-live="polite">1,000 Rock Band 4 songs</p>
+
   <!-- View switcher -->
-  <div class="switcher" role="tablist" aria-label="View switcher">
+  <div class="switcher" role="tablist" aria-label="Rock Band 4 song views">
     <button id="btn-artist" role="tab" aria-controls="view-artist" aria-selected="true"  aria-pressed="true">Group by Artist</button>
     <button id="btn-title"  role="tab" aria-controls="view-title"  aria-selected="false" aria-pressed="false">Group by Title</button>
     <button id="btn-year"   role="tab" aria-controls="view-year"   aria-selected="false" aria-pressed="false">Group by Year</button>
@@ -1063,6 +1098,21 @@ footer.note{
 
     </main>
   </section>
+  </section>
+
+  <section id="catalog-yarg" class="catalog-experience" role="tabpanel" aria-labelledby="btn-catalog-yarg" hidden>
+    <div class="search-bar">
+      <label for="search-yarg">Search YARG songs</label>
+      <input id="search-yarg" type="search" autocomplete="off" placeholder="Artist, title, album, genre, charter, playlist">
+    </div>
+    <p id="results-yarg" class="search-results" role="status" aria-live="polite">Choose YARG to load its song collection.</p>
+    <div class="switcher" role="tablist" aria-label="YARG song views">
+      <button id="btn-yarg-artist" role="tab" aria-controls="view-yarg-artist" aria-selected="true" aria-pressed="true" disabled>Group by Artist</button>
+      <button id="btn-yarg-title" role="tab" aria-controls="view-yarg-title" aria-selected="false" aria-pressed="false" disabled>Group by Title</button>
+      <button id="btn-yarg-year" role="tab" aria-controls="view-yarg-year" aria-selected="false" aria-pressed="false" disabled>Group by Year</button>
+    </div>
+    <div id="yarg-views"></div>
+  </section>
 
   <!-- Scroll-to-top button -->
   <button id="scroll-to-top" title="Scroll to top" aria-label="Scroll to top">↑</button>
@@ -1113,6 +1163,7 @@ footer.note{
   });
 })();
 </script>
+<script src="js/catalog-switcher.js"></script>
 
 </body>
 </html>
