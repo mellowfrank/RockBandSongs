@@ -154,7 +154,7 @@
 
   function makeSongEntry(song) {
     const entry = document.createElement('li');
-    entry.className = 'entry';
+    entry.className = 'entry yarg-entry';
     entry.dataset.search = Object.values(song)
       .filter(value => value != null)
       .map(value => String(value))
@@ -176,25 +176,32 @@
     artist.textContent = displayValue(song.Artist);
     entry.append(artist);
 
-    const details = [];
+    const primaryDetails = [];
     const year = displayValue(song.Year);
     const album = displayValue(song.Album);
-    if (year) details.push(year);
-    if (album) details.push(album);
-    const genre = displayValue(song.Genre);
-    if (genre) details.push(`Genre: ${genre}`);
-    const charter = displayValue(song.Charter);
-    if (charter) details.push(`Charter: ${charter}`);
-    const playlist = displayValue(song.Playlist);
-    if (playlist) details.push(`Playlist: ${playlist}`);
-    const length = formatDuration(song.songlength);
-    if (length) details.push(`Length: ${length}`);
-    details.push(Number(song.chartsAvailable) ? 'Charts available' : 'No charts listed');
+    if (year) primaryDetails.push(year);
+    if (album) primaryDetails.push(album);
+    if (primaryDetails.length) {
+      const metadata = document.createElement('span');
+      metadata.className = 'muted primary-meta';
+      metadata.textContent = `(${primaryDetails.join(' • ')})`;
+      entry.append(metadata);
+    }
 
-    const metadata = document.createElement('span');
-    metadata.className = 'muted';
-    metadata.textContent = `(${details.join(' • ')})`;
-    entry.append(metadata);
+    const extraDetails = [];
+    const genre = displayValue(song.Genre);
+    if (genre) extraDetails.push(`Genre: ${genre}`);
+    const charter = displayValue(song.Charter);
+    if (charter) extraDetails.push(`Charter: ${charter}`);
+    const playlist = displayValue(song.Playlist);
+    if (playlist) extraDetails.push(`Playlist: ${playlist}`);
+    const length = formatDuration(song.songlength);
+    if (length) extraDetails.push(`Length: ${length}`);
+    extraDetails.push(Number(song.chartsAvailable) ? 'Charts available' : 'No charts listed');
+    const details = document.createElement('span');
+    details.className = 'yarg-details';
+    details.textContent = extraDetails.join(' • ');
+    entry.append(details);
     return entry;
   }
 
